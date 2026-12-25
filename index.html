@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OfiYa · El profesional que necesitas, cerca de ti</title>
+<meta name="description" id="metaDesc" content="OfiYa conecta clientes con profesionales de confianza cerca de ti. Clientes gratis. Profesionales: 14 días gratis, después 3 €/mes sin comisiones.">
+<meta name="theme-color" content="#16130f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2316130f'/%3E%3Cpath d='M22 44 L50 20 L78 44' fill='none' stroke='%23ff7a00' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='62' r='20' fill='none' stroke='%23ff7a00' stroke-width='10'/%3E%3C/svg%3E">
+<style>
+:root{--char:#16130f;--ink:#241c11;--cream:#fff8ec;--cream2:#fdf1dc;--orange:#ff7a00;--orange2:#ffa03d;--amber:#ffc46b;--muted:#6f6250;--line:#ead9bd;--card:#fffdf8;--green:#1f9d63;--radius:22px;--shadow:0 18px 44px rgba(60,35,0,.16);--shadow-sm:0 8px 24px rgba(60,35,0,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+@media(max-width:480px){.wrap{width:calc(100% - 32px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+/* Splash */
+#splash{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 600px at 50% 30%,#3a2a12,var(--char) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .55s ease,visibility .55s}
+#splash.done{opacity:0;visibility:hidden;pointer-events:none}
+#splash .s-logo{width:128px;height:128px;animation:splashPop .9s cubic-bezier(.2,1.4,.3,1) both}
+#splash .s-name{color:var(--cream);font-size:2.4rem;font-weight:900;animation:fadeUp .7s .25s both}
+#splash .s-name b{color:var(--orange)}
+#splash .s-tag{color:var(--amber);font-weight:600;animation:fadeUp .7s .45s both;text-align:center;padding:0 20px}
+#splash .s-bar{width:150px;height:5px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+#splash .s-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--amber));border-radius:99px;animation:splashBar 1.25s .15s ease forwards}
+@keyframes splashPop{0%{transform:scale(.4) rotate(-8deg);opacity:0}60%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1);opacity:1}}
+@keyframes splashBar{to{width:100%}}
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(22,19,15,.93);backdrop-filter:blur(12px);color:var(--cream);border-bottom:1px solid rgba(255,164,61,.25)}
+.hbar{display:flex;align-items:center;gap:14px;padding:10px 0;min-height:64px}
+.brand{padding:6px 0;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.45rem;flex:none}
+.brand b{color:var(--orange)}
+.brand svg{width:42px;height:42px;flex:none}
+nav.main{display:flex;gap:4px;margin-inline-start:12px}
+nav.main a{text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:12px;color:#f3e5cd;min-height:44px;display:flex;align-items:center}
+nav.main a:hover{background:rgba(255,255,255,.09);color:#fff}
+.h-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex:none}
+.langs{display:flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:3px}
+.langs button{border:0;background:transparent;color:#f3e5cd;font:inherit;font-weight:800;font-size:.82rem;padding:8px 11px;border-radius:99px;cursor:pointer;min-height:44px;min-width:46px}
+.langs button[aria-pressed="true"]{background:var(--orange);color:#241300}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;border-radius:16px;padding:14px 22px;min-height:52px;border:0;cursor:pointer;font-size:1rem;transition:transform .18s,box-shadow .18s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#2a1600;box-shadow:0 12px 28px rgba(255,122,0,.38)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--cream);border:1.5px solid rgba(255,255,255,.35)}
+.btn-dark{background:var(--char);color:var(--cream)}
+.btn-wa{background:#22b45e;color:#06280f;box-shadow:0 12px 28px rgba(34,180,94,.32)}
+.btn-sm{padding:10px 16px;min-height:46px;font-size:.92rem;border-radius:13px}
+@media(max-width:900px){nav.main{display:none}}
+@media(max-width:560px){.h-actions .btn{display:none}.brand{font-size:1.25rem}.brand svg{width:36px;height:36px}.langs button{padding:7px 8px;min-width:40px}}
+/* Hero */
+.hero{position:relative;background:radial-gradient(1000px 620px at 85% -10%,#5a3a10 0%,transparent 55%),radial-gradient(800px 520px at -10% 110%,#4a2d08 0%,transparent 55%),linear-gradient(160deg,#241b10,var(--char) 62%);color:var(--cream);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,196,107,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,196,107,.055) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(75% 70% at 50% 35%,#000,transparent)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;padding:64px 0 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,122,0,.16);border:1px solid rgba(255,164,61,.5);color:var(--amber);font-weight:800;font-size:.85rem;padding:8px 14px;border-radius:99px;animation:fadeUp .7s both}
+.eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--orange);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,0,.55)}70%{box-shadow:0 0 0 10px rgba(255,122,0,0)}100%{box-shadow:0 0 0 0 rgba(255,122,0,0)}}
+h1{font-size:clamp(2.15rem,5.4vw,3.7rem);line-height:1.08;font-weight:900;letter-spacing:-.5px;margin:20px 0 16px;animation:fadeUp .7s .08s both}
+h1 .hl{background:linear-gradient(92deg,var(--orange2),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.05rem,2vw,1.22rem);color:#eadfc8;max-width:34em;animation:fadeUp .7s .16s both}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin:28px 0 14px;animation:fadeUp .7s .24s both}
+.hero-note{color:#cdbd9d;font-size:.93rem;animation:fadeUp .7s .3s both}
+.offer{display:none;margin-top:20px;background:linear-gradient(135deg,rgba(255,122,0,.22),rgba(255,196,107,.1));border:1.5px dashed var(--orange2);border-radius:18px;padding:16px 18px;max-width:520px}
+body[data-audience="craftsman"] .offer{display:block;animation:fadeUp .7s .34s both}
+.offer strong{color:var(--amber)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:#e8dcc2;font-weight:600;font-size:.94rem;animation:fadeUp .7s .38s both}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:20px;height:20px;flex:none}
+/* Phone mockup */
+.phone-zone{position:relative;display:flex;justify-content:center;animation:fadeUp .8s .2s both}
+.phone{position:relative;width:min(320px,84vw);aspect-ratio:9/18.6;background:#0e0c09;border-radius:44px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px #3a3125;transform:rotate(2.5deg)}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:#0e0c09;border-radius:99px;z-index:3}
+.screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#2a2013,#171208);color:var(--cream);display:flex;flex-direction:column}
+.s-head{padding:44px 18px 12px;display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.15rem}
+.s-head svg{width:30px;height:30px}
+.s-head b{color:var(--orange)}
+.s-search{margin:4px 16px 12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:11px 14px;color:#d9c9a8;font-size:.88rem;display:flex;gap:8px;align-items:center}
+.map{position:relative;flex:1;margin:0 12px;border-radius:20px;background:radial-gradient(220px 160px at 70% 20%,rgba(255,164,61,.28),transparent),linear-gradient(150deg,#3d2f1a,#241a0d);overflow:hidden}
+.map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,248,236,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,248,236,.09) 1px,transparent 1px);background-size:34px 34px}
+.road{position:absolute;background:rgba(255,248,236,.16);border-radius:99px}
+.pin{position:absolute;width:34px;height:34px;margin:-34px 0 0 -17px;animation:pinDrop .8s cubic-bezier(.2,1.5,.4,1) both}
+.pin::after{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:22px;height:7px;border-radius:50%;background:rgba(255,122,0,.35);animation:pinRing 2s infinite}
+@keyframes pinDrop{from{transform:translateY(-46px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pinRing{0%{transform:translateX(-50%) scale(.6);opacity:.9}100%{transform:translateX(-50%) scale(1.7);opacity:0}}
+.s-card{margin:12px;background:rgba(255,248,236,.97);color:var(--ink);border-radius:18px;padding:13px 15px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-sm);animation:cardIn .7s .9s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.s-card .avatar{width:46px;height:46px;flex:none;border-radius:15px;background:linear-gradient(135deg,var(--orange2),var(--orange));display:grid;place-items:center;color:#2a1600}
+.s-card .avatar svg{width:26px;height:26px}
+.s-card b{display:block;font-size:.96rem;line-height:1.25}
+.s-card small{color:var(--muted);font-weight:600}
+.s-card .stars{color:var(--orange);font-weight:900;font-size:.85rem;white-space:nowrap;margin-inline-start:auto}
+.s-cta{margin:0 12px 16px;background:linear-gradient(135deg,var(--orange2),var(--orange));color:#2a1600;font-weight:900;text-align:center;padding:13px;border-radius:15px;animation:cardIn .7s 1.05s both}
+.chip-float{position:absolute;display:flex;align-items:center;gap:8px;background:rgba(255,248,236,.97);color:var(--ink);font-weight:800;font-size:.86rem;padding:10px 14px;border-radius:99px;box-shadow:var(--shadow);z-index:4;white-space:nowrap}
+.chip-float svg{width:20px;height:20px;color:var(--orange);flex:none}
+.chip-a{top:9%;left:-4%;animation:floaty 4.5s ease-in-out infinite}
+.chip-b{bottom:16%;right:-5%;animation:floaty 5.2s .8s ease-in-out infinite}
+.chip-c{bottom:2%;left:2%;animation:floaty 4.8s 1.6s ease-in-out infinite}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;padding:46px 0 58px;gap:40px}}
+@media(max-width:560px){.chip-a{left:0}.chip-b{right:0}.hero-ctas .btn{flex:1 1 100%}}
+/* Sections */
+section{padding:72px 0}
+.sec-head{max-width:720px;margin:0 auto 42px;text-align:center}
+.kicker{color:var(--orange);font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-.4px;line-height:1.15;margin:10px 0 12px}
+.sec-head p{color:var(--muted);font-size:1.06rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.path{position:relative;border-radius:28px;padding:34px 30px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.path.client{background:var(--card);border:1.5px solid var(--line)}
+.path.pro{background:linear-gradient(155deg,#2b2011,var(--char) 70%);color:var(--cream)}
+.p-ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange2),var(--orange));color:#2a1600;margin-bottom:18px;animation:floaty 5s ease-in-out infinite}
+.p-ico svg{width:34px;height:34px}
+.path h3{font-size:1.55rem;font-weight:900;margin-bottom:8px}
+.path p{color:var(--muted);margin-bottom:18px}
+.path.pro p{color:#dccdb0}
+.path ul{list-style:none;display:grid;gap:11px;margin-bottom:26px;font-weight:600}
+.path li{display:flex;gap:10px;align-items:flex-start}
+.path li svg{width:21px;height:21px;flex:none;color:var(--green);margin-top:2px}
+.price-line{font-size:1.12rem;font-weight:900;margin-bottom:20px}
+.price-line b{color:var(--orange)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative;box-shadow:var(--shadow-sm)}
+.step .num{position:absolute;top:-16px;left:22px;width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--orange2),var(--orange));color:#2a1600;font-weight:900;display:grid;place-items:center;box-shadow:0 8px 18px rgba(255,122,0,.4)}
+.st-ico{width:56px;height:56px;border-radius:18px;background:var(--cream2);display:grid;place-items:center;color:var(--orange);margin:10px 0 14px}
+.st-ico svg{width:30px;height:30px}
+.step h3{font-size:1.18rem;font-weight:900;margin-bottom:7px}
+.step p{color:var(--muted)}
+@media(max-width:820px){.paths,.steps{grid-template-columns:1fr}section{padding:54px 0}}
+.feat-bg{background:linear-gradient(180deg,var(--cream2),var(--cream))}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feat{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s}
+.feat:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.f-ico{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange2),var(--orange));color:#2a1600;margin-bottom:15px}
+.feat:hover .f-ico{animation:wiggle .55s ease}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) scale(1.06)}75%{transform:rotate(7deg) scale(1.06)}}
+.f-ico svg{width:31px;height:31px}
+.feat h3{font-size:1.1rem;font-weight:900;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:.96rem}
+@media(max-width:1020px){.feats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.feats{grid-template-columns:1fr}}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.m-track{display:flex;gap:14px;width:max-content;animation:scrollX 34s linear infinite;padding:6px 0}
+.marquee:hover .m-track{animation-play-state:paused}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+.trade{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:12px 20px 12px 14px;font-weight:800;white-space:nowrap;box-shadow:var(--shadow-sm)}
+.t-ico{width:38px;height:38px;border-radius:50%;background:var(--cream2);display:grid;place-items:center;color:var(--orange);flex:none}
+.t-ico svg{width:21px;height:21px}
+</style>
+</head>
+<body data-audience="client">
+<div id="splash" aria-hidden="true">
+<svg class="s-logo" viewBox="0 0 100 100" fill="none"><path d="M14 46 L50 14 L86 46" stroke="#ff7a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="63" r="21" stroke="#ffa03d" stroke-width="10"/><path d="M63 50 l10-10 M68 35 a7 7 0 1 0 7 7" stroke="#fff8ec" stroke-width="6" stroke-linecap="round"/></svg>
+<div class="s-name">Ofi<b>Ya</b></div>
+<div class="s-tag" data-i18n="splashTag">El profesional que necesitas, cerca de ti</div>
+<div class="s-bar"><i></i></div>
+</div>
+<header><div class="wrap hbar">
+<a class="brand" href="#" aria-label="OfiYa"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M14 46 L50 14 L86 46" stroke="#ff7a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="63" r="21" stroke="#ffa03d" stroke-width="10"/><path d="M63 50 l10-10 M68 35 a7 7 0 1 0 7 7" stroke="#fff8ec" stroke-width="6" stroke-linecap="round"/></svg><span>Ofi<b>Ya</b></span></a>
+<nav class="main"><a href="#como" data-i18n="navHow">Cómo funciona</a><a href="#funciones" data-i18n="navFeat">Funciones</a><a href="#precio" data-i18n="navPrice">Precio</a><a href="#instalar" data-i18n="navInstall">Instalar</a><a href="#faq" data-i18n="navFaq">Preguntas</a></nav>
+<div class="h-actions">
+<div class="langs" role="group" aria-label="Idioma / Language">
+<button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="ca" aria-pressed="false">CA</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button>
+</div>
+<a class="btn btn-primary btn-sm" href="https://github.com/loubarabdelmounaim15/ofiya-v12/releases/download/v1.19.0/OfiYa.apk" data-i18n="navDownload">Descargar app</a>
+</div></div></header>
+<main>
+<!-- HERO -->
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Lanzamiento en España · 1 de enero de 2027</span></span>
+<h1 id="heroTitle">Un profesional de confianza, <span class="hl">cerca de ti</span></h1>
+<p class="lead" id="heroLead">Fontaneros, electricistas, cerrajeros y más oficios cerca de tu casa. Busca en el mapa, habla por el chat y acuerda el trabajo sin intermediarios.</p>
+<div class="hero-ctas">
+<a class="btn btn-primary" href="https://github.com/loubarabdelmounaim15/ofiya-v12/releases/download/v1.19.0/OfiYa.apk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg><span data-i18n="ctaDownload">Descargar OfiYa gratis</span></a>
+<a class="btn btn-ghost" id="heroWa" href="https://wa.me/34604384136" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span data-i18n="ctaWhatsapp">Hablar por WhatsApp</span></a>
+</div>
+<p class="hero-note" data-i18n="heroNote">Android · Descarga directa y segura · Sin tarjeta para empezar</p>
+<div class="offer"><strong data-i18n="offerTitle">Oferta de lanzamiento:</strong> <span data-i18n="offerText">los 100 primeros profesionales tienen 1 mes gratis. Escríbenos por WhatsApp con tu nombre, apellido y oficio para reservar tu plaza.</span></div>
+<div class="trust">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="#ffa03d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="trust1">Perfiles revisados</span></span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="#ffa03d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="trust2">Profesionales de tu zona</span></span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="#ffa03d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="trust3">Sin comisiones por trabajo</span></span>
+</div>
+</div>
+<div class="phone-zone">
+<div class="chip-float chip-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span data-i18n="chipA">Respuesta rápida</span></div>
+<div class="chip-float chip-b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span data-i18n="chipB">Opiniones reales</span></div>
+<div class="chip-float chip-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="chipC">A 800 m de ti</span></div>
+<div class="phone"><div class="screen">
+<div class="s-head"><svg viewBox="0 0 100 100" fill="none"><path d="M14 46 L50 14 L86 46" stroke="#ff7a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="63" r="21" stroke="#ffa03d" stroke-width="10"/></svg><span>Ofi<b>Ya</b></span></div>
+<div class="s-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span data-i18n="mockSearch">¿Qué necesitas hoy?</span></div>
+<div class="map">
+<span class="road" style="left:-10%;top:38%;width:130%;height:12px;transform:rotate(-14deg)"></span>
+<span class="road" style="left:30%;top:-10%;width:12px;height:130%;transform:rotate(18deg)"></span>
+<span class="road" style="left:-10%;top:72%;width:130%;height:9px;transform:rotate(7deg)"></span>
+<svg class="pin" style="left:30%;top:42%;animation-delay:.5s" viewBox="0 0 24 24"><path d="M12 22s-7.5-6-7.5-11.5a7.5 7.5 0 1 1 15 0C19.5 16 12 22 12 22z" fill="#ff7a00"/><circle cx="12" cy="10.5" r="3" fill="#fff8ec"/></svg>
+<svg class="pin" style="left:62%;top:30%;animation-delay:.75s" viewBox="0 0 24 24"><path d="M12 22s-7.5-6-7.5-11.5a7.5 7.5 0 1 1 15 0C19.5 16 12 22 12 22z" fill="#ffa03d"/><circle cx="12" cy="10.5" r="3" fill="#241c11"/></svg>
+<svg class="pin" style="left:76%;top:64%;animation-delay:1s" viewBox="0 0 24 24"><path d="M12 22s-7.5-6-7.5-11.5a7.5 7.5 0 1 1 15 0C19.5 16 12 22 12 22z" fill="#ffc46b"/><circle cx="12" cy="10.5" r="3" fill="#241c11"/></svg>
+<svg class="pin" style="left:44%;top:78%;animation-delay:1.2s" viewBox="0 0 24 24"><path d="M12 22s-7.5-6-7.5-11.5a7.5 7.5 0 1 1 15 0C19.5 16 12 22 12 22z" fill="#ff7a00"/><circle cx="12" cy="10.5" r="3" fill="#fff8ec"/></svg>
+</div>
+<div class="s-card">
+<span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+<span><b data-i18n="mockName">Fontanero cerca de ti</b><small data-i18n="mockSub">Disponible hoy · 800 m</small></span>
+<span class="stars">★ 4,9</span>
+</div>
+<div class="s-cta" data-i18n="mockCta">Pedir presupuesto</div>
+</div></div>
+</div>
+</div></div>
+
+<!-- PATHS / PRICE -->
+<section id="precio"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker" data-i18n="pathsKicker">Dos caminos, una sola app</span>
+<h2 data-i18n="pathsTitle">Para tu casa o para tu oficio</h2>
+<p data-i18n="pathsSub">Precios claros desde el primer día, sin sorpresas ni comisiones escondidas.</p></div>
+<div class="paths">
+<article class="path client reveal">
+<span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+<h3 data-i18n="clientTitle">¿Se te ha roto algo en casa?</h3>
+<p data-i18n="clientText">Encuentra un profesional de confianza cerca de ti, compara opiniones y precios, y habla directamente con él.</p>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="clientLi1">Mapa con profesionales de tu zona</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="clientLi2">Chat y fotos dentro de la app</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="clientLi3">Opiniones de trabajos terminados</span></li>
+</ul>
+<p class="price-line" data-i18n="clientPrice">Para clientes: <b>gratis, siempre</b></p>
+<a class="btn btn-dark" href="https://github.com/loubarabdelmounaim15/ofiya-v12/releases/download/v1.19.0/OfiYa.apk" data-i18n="clientCta">Descargar y buscar</a>
+</article>
+<article class="path pro reveal">
+<span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+<h3 data-i18n="proTitle">¿Quieres más clientes en tu zona?</h3>
+<p data-i18n="proText">Crea tu perfil, aparece en el mapa de tu ciudad y recibe solicitudes de clientes cercanos. Tú pones el precio.</p>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="proLi1">Sin pagar por cada contacto</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="proLi2">Sin comisiones sobre tus trabajos</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="proLi3">Tu zona, tu horario, tus precios</span></li>
+</ul>
+<p class="price-line" data-i18n="proPrice">14 días gratis, después <b>3 €/mes</b></p>
+<a class="btn btn-primary" href="https://github.com/loubarabdelmounaim15/ofiya-v12/releases/download/v1.19.0/OfiYa.apk" data-i18n="proCta">Crear mi perfil gratis</a>
+</article>
+</div></div></section>
+
+<!-- HOW -->
+<section id="como" style="padding-top:8px"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker" data-i18n="howKicker">Cómo funciona</span>
+<h2 data-i18n="howTitle">Tres pasos y trabajo en marcha</h2></div>
+<div class="steps">
+<article class="step reveal"><span class="num">1</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+<h3 data-i18n="step1T">Busca tu oficio</h3><p data-i18n="step1P">Elige el oficio y mira en el mapa quién trabaja cerca de ti, con opiniones y precio orientativo.</p></article>
+<article class="step reveal"><span class="num">2</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg></span>
+<h3 data-i18n="step2T">Habla y acuerda</h3><p data-i18n="step2P">Envía fotos del problema por el chat, recibe presupuesto y acuerda día y hora sin salir de la app.</p></article>
+<article class="step reveal"><span class="num">3</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+<h3 data-i18n="step3T">Trabajo hecho</h3><p data-i18n="step3P">Confirma la finalización con tu código y deja tu opinión para ayudar a otros vecinos.</p></article>
+</div></div></section>
+<!-- FEATURES -->
+<section id="funciones" class="feat-bg"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker" data-i18n="featKicker">Funciones de la app</span>
+<h2 data-i18n="featTitle">Todo lo que necesitas, en tu bolsillo</h2>
+<p data-i18n="featSub">Diseñada para ser rápida y clara, también en móviles sencillos.</p></div>
+<div class="feats">
+<article class="feat reveal"><span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><h3 data-i18n="f1T">Mapa en vivo</h3><p data-i18n="f1P">Profesionales cerca de ti con distancia real y zona de trabajo.</p></article>
+<article class="feat reveal"><span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></span><h3 data-i18n="f2T">Chat con fotos</h3><p data-i18n="f2P">Explica el problema con fotos y acuerda el precio antes de la visita.</p></article>
+<article class="feat reveal"><span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3 data-i18n="f3T">Reserva con fecha</h3><p data-i18n="f3P">Elige día y hora, con estados claros: pendiente, aceptada, terminada.</p></article>
+<article class="feat reveal"><span class="f-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span><h3 data-i18n="f4T">Opiniones verificadas</h3><p data-i18n="f4P">Solo opina quien ha terminado un trabajo real en la app.</p></article>
+<article class="feat reveal"><span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><h3 data-i18n="f5T">Avisos al instante</h3><p data-i18n="f5P">Notificaciones de mensajes, reservas y novedades importantes.</p></article>
+<article class="feat reveal"><span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><h3 data-i18n="f6T">Cuatro idiomas</h3><p data-i18n="f6P">Español, catalán, inglés y francés, a elegir al entrar.</p></article>
+<article class="feat reveal"><span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 data-i18n="f7T">Privacidad cuidada</h3><p data-i18n="f7P">Tu ubicación exacta y tu teléfono no se muestran a todo el mundo.</p></article>
+<article class="feat reveal"><span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg></span><h3 data-i18n="f8T">Actualización en la app</h3><p data-i18n="f8P">La app avisa cuando hay versión nueva y se actualiza sin complicaciones.</p></article>
+</div></div></section>
+
+<!-- TRADES -->
+<section style="padding-top:56px;padding-bottom:56px"><div class="wrap">
+<div class="sec-head reveal" style="margin-bottom:30px"><span class="kicker" data-i18n="tradesKicker">Oficios</span>
+<h2 data-i18n="tradesTitle">¿Qué necesitas hoy?</h2></div>
+</div>
+<div class="marquee" aria-hidden="true"><div class="m-track" id="tradeTrack"></div></div>
+</section>
+
+<style>
+/* Install guide */
+.install-bg{background:linear-gradient(165deg,#2b2011,var(--char) 68%);color:var(--cream);position:relative;overflow:hidden}
+.install-bg .sec-head p{color:#dccdb0}
+.iguide{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.istep{background:rgba(255,248,236,.06);border:1.5px solid rgba(255,196,107,.28);border-radius:var(--radius);padding:24px 20px;position:relative}
+.istep .num{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--orange2),var(--orange));color:#2a1600;font-weight:900;display:grid;place-items:center;margin-bottom:16px}
+.istep h3{font-size:1.08rem;font-weight:900;margin-bottom:7px}
+.istep p{color:#e2d3b4;font-size:.95rem}
+.istep .visual{margin-top:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;font-size:.86rem}
+.mock-btn{display:block;text-align:center;font-weight:900;border-radius:11px;padding:10px;margin-top:8px}
+.mock-btn.orange{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#2a1600}
+.mock-btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:var(--cream)}
+.mock-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mock-row:last-child{border-bottom:0}
+.switch{width:46px;height:27px;border-radius:99px;background:#4a3d28;position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff8ec;transition:.3s}
+.switch.on{background:var(--green)}
+.switch.on::after{left:22px}
+.warn{margin-top:26px;background:rgba(255,122,0,.14);border:1.5px dashed var(--orange2);border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.warn svg{width:28px;height:28px;flex:none;color:var(--amber)}
+.warn p{color:#f0e2c6}
+.warn strong{color:var(--amber)}
+.dl-row{display:flex;flex-wrap:wrap;gap:13px;justify-content:center;margin-top:34px}
+@media(max-width:1020px){.iguide{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.iguide{grid-template-columns:1fr}.dl-row .btn{flex:1 1 100%}}
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:14px}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:6px 22px;box-shadow:var(--shadow-sm)}
+summary{font-weight:900;font-size:1.05rem;padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--orange);flex:none;transition:transform .25s}
+details[open ] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 18px}
+/* Final CTA + footer */
+.final{background:radial-gradient(800px 420px at 50% -20%,#5a3a10,transparent),linear-gradient(160deg,#241b10,var(--char));color:var(--cream);text-align:center}
+.final h2{max-width:640px;margin-inline:auto}
+.final p{color:#dccdb0;max-width:560px;margin:0 auto 30px}
+footer{background:#100d09;color:#cbbd9f;padding:52px 0 110px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer h3{color:var(--cream);font-size:1.05rem;margin-bottom:14px}
+footer a{display:block;text-decoration:none;padding:7px 0;min-height:40px}
+footer a:hover{color:var(--amber)}
+.f-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;color:var(--cream);margin-bottom:12px}
+.f-brand b{color:var(--orange)}
+.f-brand svg{width:38px;height:38px}
+.f-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:38px;padding-top:22px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+@media(max-width:820px){.f-grid{grid-template-columns:1fr}}
+/* WhatsApp float */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:120;width:62px;height:62px;border-radius:50%;background:#22b45e;display:grid;place-items:center;box-shadow:0 16px 36px rgba(20,120,60,.45);animation:floaty 4.6s ease-in-out infinite}
+.wa-float svg{width:32px;height:32px;color:#fff}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(34,180,94,.5);animation:pulse 2s infinite}
+/* gentle polish */
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,70%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.istep{transition:transform .35s ease,box-shadow .35s ease}
+.istep:hover{transform:translateY(-4px)}
+.istep .num{animation:numPulse 3.2s ease-in-out infinite}
+@keyframes numPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+
+<!-- INSTALL -->
+<section id="instalar" class="install-bg"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker" data-i18n="instKicker">Descarga e instalación</span>
+<h2 data-i18n="instTitle">Instala OfiYa en 1 minuto</h2>
+<p data-i18n="instSub">La app se descarga directamente desde esta página. Tu teléfono puede mostrar un aviso porque no viene de la tienda de aplicaciones: es normal, sigue estos pasos.</p></div>
+<div class="iguide" id="guideGrid"></div>
+<div class="warn reveal">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+<p><strong data-i18n="warnTitle">¿Es seguro?</strong> <span data-i18n="warnText">Descarga solo desde esta página oficial o desde el enlace que te enviamos por WhatsApp. Nunca pagues por descargar OfiYa: la descarga es gratis.</span></p>
+</div>
+<div class="dl-row reveal">
+<a class="btn btn-primary" href="https://github.com/loubarabdelmounaim15/ofiya-v12/releases/download/v1.19.0/OfiYa.apk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg><span data-i18n="ctaDownload2">Descargar OfiYa (APK)</span></a>
+<a class="btn btn-wa" id="instWa" href="https://wa.me/34604384136" target="_blank" rel="noopener"><span data-i18n="instHelp">¿Problemas? Te ayudamos por WhatsApp</span></a>
+</div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker" data-i18n="faqKicker">Preguntas frecuentes</span>
+<h2 data-i18n="faqTitle">Dudas habituales</h2></div>
+<div class="faq" id="faqList"></div>
+</div></section>
+
+<!-- FINAL -->
+<section class="final"><div class="wrap reveal">
+<h2 id="finalTitle">Tu próximo trabajo — o tu próximo cliente — está cerca</h2>
+<p data-i18n="finalSub">Descarga OfiYa hoy y forma parte del lanzamiento en España.</p>
+<div class="dl-row" style="margin-top:0">
+<a class="btn btn-primary" href="https://github.com/loubarabdelmounaim15/ofiya-v12/releases/download/v1.19.0/OfiYa.apk" data-i18n="ctaDownload3">Descargar OfiYa gratis</a>
+<a class="btn btn-ghost" id="finalWa" href="https://wa.me/34604384136" target="_blank" rel="noopener" data-i18n="ctaWhatsapp2">Hablar por WhatsApp</a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="f-grid">
+<div>
+<div class="f-brand"><svg viewBox="0 0 100 100" fill="none"><path d="M14 46 L50 14 L86 46" stroke="#ff7a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="63" r="21" stroke="#ffa03d" stroke-width="10"/></svg><span>Ofi<b>Ya</b></span></div>
+<p data-i18n="footTag">Profesionales de confianza cerca de ti, en toda España.</p>
+</div>
+<div><h3 data-i18n="footApp">La app</h3>
+<a href="#como" data-i18n="navHow2">Cómo funciona</a>
+<a href="#funciones" data-i18n="navFeat2">Funciones</a>
+<a href="#instalar" data-i18n="navInstall2">Instalar</a>
+<a href="https://github.com/loubarabdelmounaim15/ofiya-v12/releases/download/v1.19.0/OfiYa.apk" data-i18n="navDownload2">Descargar app</a>
+</div>
+<div><h3 data-i18n="footLegal">Contacto y legal</h3>
+<a href="https://wa.me/34604384136" target="_blank" rel="noopener">WhatsApp · +34 604 384 136</a>
+<a href="mailto:hola@ofiya.es">hola@ofiya.es</a>
+<a href="privacidad.html" data-legal data-i18n="footPrivacy">Política de privacidad</a>
+<a href="terminos.html" data-legal data-i18n="footTerms">Términos y condiciones</a>
+<a href="aviso-legal.html" data-legal data-i18n="footLegalNotice">Aviso legal</a>
+</div>
+</div>
+<div class="f-bottom"><span>© 2026 OfiYa</span><span data-i18n="footMade">Hecho en España · Lanzamiento 1 de enero de 2027</span></div>
+</div></footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/34604384136" target="_blank" rel="noopener" aria-label="WhatsApp">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+</a>
+<script>
+const I18N={
+es:{title:"OfiYa · El profesional que necesitas, cerca de ti",desc:"OfiYa conecta clientes con profesionales de confianza cerca de ti. Clientes gratis. Profesionales: 14 días gratis, después 3 €/mes sin comisiones.",
+splashTag:"El profesional que necesitas, cerca de ti",
+navHow:"Cómo funciona",navFeat:"Funciones",navPrice:"Precio",navInstall:"Instalar",navFaq:"Preguntas",navDownload:"Descargar app",
+navHow2:"Cómo funciona",navFeat2:"Funciones",navInstall2:"Instalar",navDownload2:"Descargar app",
+eyebrow:"Lanzamiento en España · 1 de enero de 2027",
+heroClientT:'Un profesional de confianza, <span class="hl">cerca de ti</span>',
+heroClientL:"Fontaneros, electricistas, cerrajeros y más oficios cerca de tu casa. Busca en el mapa, habla por el chat y acuerda el trabajo sin intermediarios.",
+heroProT:'Más clientes en tu zona, <span class="hl">sin comisiones</span>',
+heroProL:"Aparece en el mapa de tu ciudad y recibe solicitudes de clientes cercanos. Sin pagar por cada contacto y sin comisiones sobre tus trabajos.",
+ctaDownload:"Descargar OfiYa gratis",ctaDownload2:"Descargar OfiYa (APK)",ctaDownload3:"Descargar OfiYa gratis",
+ctaWhatsapp:"Hablar por WhatsApp",ctaWhatsapp2:"Hablar por WhatsApp",
+heroNote:"Android · Descarga directa y segura · Sin tarjeta para empezar",
+offerTitle:"Oferta de lanzamiento:",offerText:"los 100 primeros profesionales tienen 1 mes gratis. Escríbenos por WhatsApp con tu nombre, apellido y oficio para reservar tu plaza.",
+trust1:"Perfiles revisados",trust2:"Profesionales de tu zona",trust3:"Sin comisiones por trabajo",
+chipA:"Respuesta rápida",chipB:"Opiniones reales",chipC:"A 800 m de ti",
+mockSearch:"¿Qué necesitas hoy?",mockName:"Fontanero cerca de ti",mockSub:"Disponible hoy · 800 m",mockCta:"Pedir presupuesto",
+pathsKicker:"Dos caminos, una sola app",pathsTitle:"Para tu casa o para tu oficio",pathsSub:"Precios claros desde el primer día, sin sorpresas ni comisiones escondidas.",
+clientTitle:"¿Se te ha roto algo en casa?",clientText:"Encuentra un profesional de confianza cerca de ti, compara opiniones y precios, y habla directamente con él.",
+clientLi1:"Mapa con profesionales de tu zona",clientLi2:"Chat y fotos dentro de la app",clientLi3:"Opiniones de trabajos terminados",
+clientPrice:'Para clientes: <b>gratis, siempre</b>',clientCta:"Descargar y buscar",
+proTitle:"¿Quieres más clientes en tu zona?",proText:"Crea tu perfil, aparece en el mapa de tu ciudad y recibe solicitudes de clientes cercanos. Tú pones el precio.",
+proLi1:"Sin pagar por cada contacto",proLi2:"Sin comisiones sobre tus trabajos",proLi3:"Tu zona, tu horario, tus precios",
+proPrice:'14 días gratis, después <b>3 €/mes</b>',proCta:"Crear mi perfil gratis",
+howKicker:"Cómo funciona",howTitle:"Tres pasos y trabajo en marcha",
+step1T:"Busca tu oficio",step1P:"Elige el oficio y mira en el mapa quién trabaja cerca de ti, con opiniones y precio orientativo.",
+step2T:"Habla y acuerda",step2P:"Envía fotos del problema por el chat, recibe presupuesto y acuerda día y hora sin salir de la app.",
+step3T:"Trabajo hecho",step3P:"Confirma la finalización con tu código y deja tu opinión para ayudar a otros vecinos.",
+featKicker:"Funciones de la app",featTitle:"Todo lo que necesitas, en tu bolsillo",featSub:"Diseñada para ser rápida y clara, también en móviles sencillos.",
+f1T:"Mapa en vivo",f1P:"Profesionales cerca de ti con distancia real y zona de trabajo.",
+f2T:"Chat con fotos",f2P:"Explica el problema con fotos y acuerda el precio antes de la visita.",
+f3T:"Reserva con fecha",f3P:"Elige día y hora, con estados claros: pendiente, aceptada, terminada.",
+f4T:"Opiniones verificadas",f4P:"Solo opina quien ha terminado un trabajo real en la app.",
+f5T:"Avisos al instante",f5P:"Notificaciones de mensajes, reservas y novedades importantes.",
+f6T:"Cuatro idiomas",f6P:"Español, catalán, inglés y francés, a elegir al entrar.",
+f7T:"Privacidad cuidada",f7P:"Tu ubicación exacta y tu teléfono no se muestran a todo el mundo.",
+f8T:"Actualización en la app",f8P:"La app avisa cuando hay versión nueva y se actualiza sin complicaciones.",
+tradesKicker:"Oficios",tradesTitle:"¿Qué necesitas hoy?",
+trades:["Fontanería","Electricidad","Cerrajería","Climatización","Pintura","Carpintería","Albañilería","Limpieza","Mudanzas","Cristalería","Persianas","Electrodomésticos"],
+instKicker:"Descarga e instalación",instTitle:"Instala OfiYa en 1 minuto",
+instSub:"La app se descarga directamente desde esta página. Tu teléfono puede mostrar un aviso porque no viene de la tienda de aplicaciones: es normal, sigue estos pasos.",
+warnTitle:"¿Es seguro?",warnText:"Descarga solo desde esta página oficial o desde el enlace que te enviamos por WhatsApp. Nunca pagues por descargar OfiYa: la descarga es gratis.",
+instHelp:"¿Problemas? Te ayudamos por WhatsApp",
+guide:[
+["Descarga la app","Toca el botón naranja «Descargar OfiYa». Se bajará un archivo llamado OfiYa.apk.",'<span class="mock-btn orange">Descargar OfiYa (APK)</span>'],
+["Abre el archivo","Cuando termine, toca la notificación de descarga o abre el archivo desde tu carpeta de Descargas.",'<div class="mock-row"><span>OfiYa.apk</span><b>23 MB</b></div>'],
+["Permite la instalación","Si aparece un aviso, toca «Más detalles» y después «Instalar de todas formas». Si pide permiso, toca «Ajustes», activa «Permitir desde esta fuente», vuelve atrás y toca «Instalar».",'<span class="mock-btn ghost">Más detalles</span><span class="mock-btn orange">Instalar de todas formas</span>'],
+["Abre OfiYa","Toca «Abrir», elige tu idioma y entra con Google o con tu correo. ¡Ya está!",'<span class="mock-btn orange">Abrir OfiYa</span>']],
+faqKicker:"Preguntas frecuentes",faqTitle:"Dudas habituales",
+faq:[["¿Cuánto cuesta OfiYa?","Para clientes es gratis, siempre. Los profesionales tienen 14 días gratis y después pagan 3 €/mes, sin comisiones por trabajo ni pago por contacto."],
+["¿Por qué no está en Google Play?","Estamos en lanzamiento y de momento la app se descarga directamente desde esta página oficial. Es el mismo archivo seguro; tu teléfono solo avisa porque viene de fuera de la tienda."],
+["¿El aviso de instalación es peligroso?","No. Ese aviso aparece con cualquier app instalada fuera de la tienda de aplicaciones. Descarga solo desde esta página o desde nuestro WhatsApp oficial y sigue los pasos de arriba."],
+["Soy profesional, ¿cómo consigo el mes gratis?","Los 100 primeros profesionales tienen 1 mes gratis. Escríbenos por WhatsApp con tu nombre, apellido y oficio, y te reservamos la plaza."],
+["¿En qué idiomas está la app?","En español, catalán, inglés y francés. Puedes elegir idioma al entrar y cambiarlo cuando quieras."],
+["¿Cómo se paga el trabajo?","El precio lo acuerdas directamente con el profesional en el chat. OfiYa no cobra comisiones sobre el trabajo."]],
+finalClient:"Tu próximo profesional está cerca",finalPro:"Tu próximo cliente está cerca",
+finalSub:"Descarga OfiYa hoy y forma parte del lanzamiento en España.",
+footTag:"Profesionales de confianza cerca de ti, en toda España.",footApp:"La app",footLegal:"Contacto y legal",
+footPrivacy:"Política de privacidad",footTerms:"Términos y condiciones",footLegalNotice:"Aviso legal",
+footMade:"Hecho en España · Lanzamiento 1 de enero de 2027",
+waClient:"Hola OfiYa, quiero descargar la app y buscar un profesional cerca de mí.",
+waPro:"Hola OfiYa, soy profesional y quiero mi plaza de los 100 primeros (1 mes gratis). Mi nombre, apellido y oficio son: ",
+waHelp:"Hola OfiYa, tengo un problema para instalar la app y necesito ayuda."},
+ca:{title:"OfiYa · El professional que necessites, a prop teu",desc:"OfiYa connecta clients amb professionals de confiança a prop teu. Clients gratis. Professionals: 14 dies gratis, després 3 €/mes sense comissions.",
+splashTag:"El professional que necessites, a prop teu",
+navHow:"Com funciona",navFeat:"Funcions",navPrice:"Preu",navInstall:"Instal·lar",navFaq:"Preguntes",navDownload:"Descarregar l'app",
+navHow2:"Com funciona",navFeat2:"Funcions",navInstall2:"Instal·lar",navDownload2:"Descarregar l'app",
+eyebrow:"Llançament a Espanya · 1 de gener de 2027",
+heroClientT:'Un professional de confiança, <span class="hl">a prop teu</span>',
+heroClientL:"Lampistes, electricistes, serrallers i més oficis a prop de casa teva. Busca al mapa, parla pel xat i acorda la feina sense intermediaris.",
+heroProT:'Més clients a la teva zona, <span class="hl">sense comissions</span>',
+heroProL:"Apareix al mapa de la teva ciutat i rep sol·licituds de clients propers. Sense pagar per cada contacte i sense comissions sobre les teves feines.",
+ctaDownload:"Descarregar OfiYa gratis",ctaDownload2:"Descarregar OfiYa (APK)",ctaDownload3:"Descarregar OfiYa gratis",
+ctaWhatsapp:"Parlar per WhatsApp",ctaWhatsapp2:"Parlar per WhatsApp",
+heroNote:"Android · Descàrrega directa i segura · Sense targeta per començar",
+offerTitle:"Oferta de llançament:",offerText:"els 100 primers professionals tenen 1 mes gratis. Escriu-nos per WhatsApp amb el teu nom, cognom i ofici per reservar la teva plaça.",
+trust1:"Perfils revisats",trust2:"Professionals de la teva zona",trust3:"Sense comissions per feina",
+chipA:"Resposta ràpida",chipB:"Opinions reals",chipC:"A 800 m de tu",
+mockSearch:"Què necessites avui?",mockName:"Lampista a prop teu",mockSub:"Disponible avui · 800 m",mockCta:"Demanar pressupost",
+pathsKicker:"Dos camins, una sola app",pathsTitle:"Per a casa teva o per al teu ofici",pathsSub:"Preus clars des del primer dia, sense sorpreses ni comissions amagades.",
+clientTitle:"Se t'ha espatllat alguna cosa a casa?",clientText:"Troba un professional de confiança a prop teu, compara opinions i preus, i parla directament amb ell.",
+clientLi1:"Mapa amb professionals de la teva zona",clientLi2:"Xat i fotos dins de l'app",clientLi3:"Opinions de feines acabades",
+clientPrice:'Per a clients: <b>gratis, sempre</b>',clientCta:"Descarregar i buscar",
+proTitle:"Vols més clients a la teva zona?",proText:"Crea el teu perfil, apareix al mapa de la teva ciutat i rep sol·licituds de clients propers. Tu poses el preu.",
+proLi1:"Sense pagar per cada contacte",proLi2:"Sense comissions sobre les teves feines",proLi3:"La teva zona, el teu horari, els teus preus",
+proPrice:'14 dies gratis, després <b>3 €/mes</b>',proCta:"Crear el meu perfil gratis",
+howKicker:"Com funciona",howTitle:"Tres passos i feina en marxa",
+step1T:"Busca el teu ofici",step1P:"Tria l'ofici i mira al mapa qui treballa a prop teu, amb opinions i preu orientatiu.",
+step2T:"Parla i acorda",step2P:"Envia fotos del problema pel xat, rep pressupost i acorda dia i hora sense sortir de l'app.",
+step3T:"Feina feta",step3P:"Confirma la finalització amb el teu codi i deixa la teva opinió per ajudar altres veïns.",
+featKicker:"Funcions de l'app",featTitle:"Tot el que necessites, a la butxaca",featSub:"Dissenyada per ser ràpida i clara, també en mòbils senzills.",
+f1T:"Mapa en viu",f1P:"Professionals a prop teu amb distància real i zona de treball.",
+f2T:"Xat amb fotos",f2P:"Explica el problema amb fotos i acorda el preu abans de la visita.",
+f3T:"Reserva amb data",f3P:"Tria dia i hora, amb estats clars: pendent, acceptada, acabada.",
+f4T:"Opinions verificades",f4P:"Només opina qui ha acabat una feina real a l'app.",
+f5T:"Avisos a l'instant",f5P:"Notificacions de missatges, reserves i novetats importants.",
+f6T:"Quatre idiomes",f6P:"Espanyol, català, anglès i francès, a triar en entrar.",
+f7T:"Privadesa cuidada",f7P:"La teva ubicació exacta i el teu telèfon no es mostren a tothom.",
+f8T:"Actualització a l'app",f8P:"L'app avisa quan hi ha versió nova i s'actualitza sense complicacions.",
+tradesKicker:"Oficis",tradesTitle:"Què necessites avui?",
+trades:["Lampisteria","Electricitat","Serralleria","Climatització","Pintura","Fusteria","Paleteria","Neteja","Mudances","Vidrieria","Persianes","Electrodomèstics"],
+instKicker:"Descàrrega i instal·lació",instTitle:"Instal·la OfiYa en 1 minut",
+instSub:"L'app es descarrega directament des d'aquesta pàgina. El teu telèfon pot mostrar un avís perquè no ve de la botiga d'aplicacions: és normal, segueix aquests passos.",
+warnTitle:"És segur?",warnText:"Descarrega només des d'aquesta pàgina oficial o des de l'enllaç que t'enviem per WhatsApp. Mai paguis per descarregar OfiYa: la descàrrega és gratis.",
+instHelp:"Problemes? T'ajudem per WhatsApp",
+guide:[
+["Descarrega l'app","Toca el botó taronja «Descarregar OfiYa». Es baixarà un fitxer anomenat OfiYa.apk.",'<span class="mock-btn orange">Descarregar OfiYa (APK)</span>'],
+["Obre el fitxer","Quan acabi, toca la notificació de descàrrega o obre el fitxer des de la carpeta de Descàrregues.",'<div class="mock-row"><span>OfiYa.apk</span><b>23 MB</b></div>'],
+["Permet la instal·lació","Si apareix un avís, toca «Més detalls» i després «Instal·lar de totes maneres». Si demana permís, toca «Configuració», activa «Permetre des d'aquesta font», torna enrere i toca «Instal·lar».",'<span class="mock-btn ghost">Més detalls</span><span class="mock-btn orange">Instal·lar de totes maneres</span>'],
+["Obre OfiYa","Toca «Obre», tria el teu idioma i entra amb Google o amb el teu correu. Ja està!",'<span class="mock-btn orange">Obrir OfiYa</span>']],
+faqKicker:"Preguntes freqüents",faqTitle:"Dubtes habituals",
+faq:[["Quant costa OfiYa?","Per a clients és gratis, sempre. Els professionals tenen 14 dies gratis i després paguen 3 €/mes, sense comissions per feina ni pagament per contacte."],
+["Per què no és a Google Play?","Estem en llançament i de moment l'app es descarrega directament des d'aquesta pàgina oficial. És el mateix fitxer segur; el teu telèfon només avisa perquè ve de fora de la botiga."],
+["L'avís d'instal·lació és perillós?","No. Aquest avís apareix amb qualsevol app instal·lada fora de la botiga d'aplicacions. Descarrega només des d'aquesta pàgina o des del nostre WhatsApp oficial i segueix els passos de dalt."],
+["Soc professional, com aconsegueixo el mes gratis?","Els 100 primers professionals tenen 1 mes gratis. Escriu-nos per WhatsApp amb el teu nom, cognom i ofici, i et reservem la plaça."],
+["En quins idiomes és l'app?","En espanyol, català, anglès i francès. Pots triar idioma en entrar i canviar-lo quan vulguis."],
+["Com es paga la feina?","El preu l'acordes directament amb el professional al xat. OfiYa no cobra comissions sobre la feina."]],
+finalClient:"El teu proper professional és a prop",finalPro:"El teu proper client és a prop",
+finalSub:"Descarrega OfiYa avui i forma part del llançament a Espanya.",
+footTag:"Professionals de confiança a prop teu, a tot Espanya.",footApp:"L'app",footLegal:"Contacte i legal",
+footPrivacy:"Política de privadesa",footTerms:"Termes i condicions",footLegalNotice:"Avís legal",
+footMade:"Fet a Espanya · Llançament 1 de gener de 2027",
+waClient:"Hola OfiYa, vull descarregar l'app i buscar un professional a prop meu.",
+waPro:"Hola OfiYa, soc professional i vull la meva plaça dels 100 primers (1 mes gratis). El meu nom, cognom i ofici són: ",
+waHelp:"Hola OfiYa, tinc un problema per instal·lar l'app i necessito ajuda."},
+en:{title:"OfiYa · The trusted pro you need, near you",desc:"OfiYa connects clients with trusted local professionals near you. Free for clients. Professionals: 14 days free, then €3/month with no commissions.",
+splashTag:"The trusted pro you need, near you",
+navHow:"How it works",navFeat:"Features",navPrice:"Pricing",navInstall:"Install",navFaq:"FAQ",navDownload:"Download app",
+navHow2:"How it works",navFeat2:"Features",navInstall2:"Install",navDownload2:"Download app",
+eyebrow:"Launching in Spain · 1 January 2027",
+heroClientT:'A trusted professional, <span class="hl">near you</span>',
+heroClientL:"Plumbers, electricians, locksmiths and more trades near your home. Search the map, chat directly and agree the job with no middlemen.",
+heroProT:'More clients in your area, <span class="hl">no commissions</span>',
+heroProL:"Appear on your city's map and receive requests from nearby clients. No pay-per-contact and no commission on your jobs.",
+ctaDownload:"Download OfiYa free",ctaDownload2:"Download OfiYa (APK)",ctaDownload3:"Download OfiYa free",
+ctaWhatsapp:"Chat on WhatsApp",ctaWhatsapp2:"Chat on WhatsApp",
+heroNote:"Android · Direct, safe download · No card needed to start",
+offerTitle:"Launch offer:",offerText:"the first 100 professionals get 1 month free. Message us on WhatsApp with your name, surname and trade to reserve your spot.",
+trust1:"Checked profiles",trust2:"Professionals in your area",trust3:"No job commissions",
+chipA:"Fast replies",chipB:"Real reviews",chipC:"800 m from you",
+mockSearch:"What do you need today?",mockName:"Plumber near you",mockSub:"Available today · 800 m",mockCta:"Request a quote",
+pathsKicker:"Two paths, one app",pathsTitle:"For your home or for your trade",pathsSub:"Clear pricing from day one, no surprises and no hidden commissions.",
+clientTitle:"Something broken at home?",clientText:"Find a trusted professional near you, compare reviews and prices, and talk to them directly.",
+clientLi1:"Map of professionals in your area",clientLi2:"Chat and photos inside the app",clientLi3:"Reviews from finished jobs",
+clientPrice:'For clients: <b>free, always</b>',clientCta:"Download and search",
+proTitle:"Want more clients in your area?",proText:"Create your profile, appear on your city's map and receive requests from nearby clients. You set the price.",
+proLi1:"No pay-per-contact",proLi2:"No commission on your jobs",proLi3:"Your area, your hours, your prices",
+proPrice:'14 days free, then <b>€3/month</b>',proCta:"Create my free profile",
+howKicker:"How it works",howTitle:"Three steps and the job is on",
+step1T:"Search your trade",step1P:"Pick the trade and see on the map who works near you, with reviews and guide prices.",
+step2T:"Chat and agree",step2P:"Send photos of the problem in chat, get a quote and agree day and time without leaving the app.",
+step3T:"Job done",step3P:"Confirm completion with your code and leave a review to help other neighbours.",
+featKicker:"App features",featTitle:"Everything you need, in your pocket",featSub:"Designed to be fast and clear, even on simple phones.",
+f1T:"Live map",f1P:"Professionals near you with real distance and work area.",
+f2T:"Chat with photos",f2P:"Explain the problem with photos and agree the price before the visit.",
+f3T:"Booking with date",f3P:"Pick day and time, with clear states: pending, accepted, done.",
+f4T:"Verified reviews",f4P:"Only people who finished a real job in the app can review.",
+f5T:"Instant alerts",f5P:"Notifications for messages, bookings and important news.",
+f6T:"Four languages",f6P:"Spanish, Catalan, English and French, chosen when you enter.",
+f7T:"Privacy protected",f7P:"Your exact location and phone number are not shown to everyone.",
+f8T:"In-app updates",f8P:"The app tells you when a new version is out and updates easily.",
+tradesKicker:"Trades",tradesTitle:"What do you need today?",
+trades:["Plumbing","Electricians","Locksmiths","Air conditioning","Painting","Carpentry","Building","Cleaning","Removals","Glazing","Blinds","Appliances"],
+instKicker:"Download & install",instTitle:"Install OfiYa in 1 minute",
+instSub:"The app downloads directly from this page. Your phone may show a warning because it doesn't come from the app store: that's normal, follow these steps.",
+warnTitle:"Is it safe?",warnText:"Only download from this official page or from the link we send you on WhatsApp. Never pay to download OfiYa: the download is free.",
+instHelp:"Problems? We help on WhatsApp",
+guide:[
+["Download the app","Tap the orange “Download OfiYa” button. A file called OfiYa.apk will download.",'<span class="mock-btn orange">Download OfiYa (APK)</span>'],
+["Open the file","When it finishes, tap the download notification or open the file from your Downloads folder.",'<div class="mock-row"><span>OfiYa.apk</span><b>23 MB</b></div>'],
+["Allow the install","If a warning appears, tap “More details” then “Install anyway”. If it asks for permission, tap “Settings”, turn on “Allow from this source”, go back and tap “Install”.",'<span class="mock-btn ghost">More details</span><span class="mock-btn orange">Install anyway</span>'],
+["Open OfiYa","Tap “Open”, choose your language and sign in with Google or your email. Done!",'<span class="mock-btn orange">Open OfiYa</span>']],
+faqKicker:"Frequently asked",faqTitle:"Common questions",
+faq:[["How much does OfiYa cost?","Free for clients, always. Professionals get 14 days free, then pay €3/month, with no job commissions and no pay-per-contact."],
+["Why isn't it on Google Play?","We're launching now and for the moment the app downloads directly from this official page. It's the same safe file; your phone only warns because it comes from outside the store."],
+["Is the install warning dangerous?","No. That warning appears for any app installed outside the app store. Only download from this page or our official WhatsApp and follow the steps above."],
+["I'm a professional, how do I get the free month?","The first 100 professionals get 1 month free. Message us on WhatsApp with your name, surname and trade and we'll reserve your spot."],
+["Which languages does the app support?","Spanish, Catalan, English and French. Choose your language when you enter and change it anytime."],
+["How is the job paid?","You agree the price directly with the professional in chat. OfiYa takes no commission on the job."]],
+finalClient:"Your next professional is nearby",finalPro:"Your next client is nearby",
+finalSub:"Download OfiYa today and be part of the launch in Spain.",
+footTag:"Trusted professionals near you, all over Spain.",footApp:"The app",footLegal:"Contact & legal",
+footPrivacy:"Privacy policy",footTerms:"Terms & conditions",footLegalNotice:"Legal notice",
+footMade:"Made in Spain · Launching 1 January 2027",
+waClient:"Hi OfiYa, I want to download the app and find a professional near me.",
+waPro:"Hi OfiYa, I'm a professional and I want my spot among the first 100 (1 month free). My name, surname and trade are: ",
+waHelp:"Hi OfiYa, I have a problem installing the app and I need help."},
+fr:{title:"OfiYa · Le professionnel qu'il vous faut, près de chez vous",desc:"OfiYa connecte les clients avec des professionnels de confiance près de chez vous. Gratuit pour les clients. Professionnels : 14 jours gratuits, puis 3 €/mois sans commissions.",
+splashTag:"Le professionnel qu'il vous faut, près de chez vous",
+navHow:"Comment ça marche",navFeat:"Fonctions",navPrice:"Prix",navInstall:"Installer",navFaq:"Questions",navDownload:"Télécharger l'app",
+navHow2:"Comment ça marche",navFeat2:"Fonctions",navInstall2:"Installer",navDownload2:"Télécharger l'app",
+eyebrow:"Lancement en Espagne · 1er janvier 2027",
+heroClientT:'Un professionnel de confiance, <span class="hl">près de chez vous</span>',
+heroClientL:"Plombiers, électriciens, serruriers et bien d'autres métiers près de votre domicile. Cherchez sur la carte, discutez en chat et convenez du travail sans intermédiaires.",
+heroProT:'Plus de clients dans votre zone, <span class="hl">sans commissions</span>',
+heroProL:"Apparaissez sur la carte de votre ville et recevez des demandes de clients proches. Sans paiement par contact et sans commission sur vos travaux.",
+ctaDownload:"Télécharger OfiYa gratuitement",ctaDownload2:"Télécharger OfiYa (APK)",ctaDownload3:"Télécharger OfiYa gratuitement",
+ctaWhatsapp:"Discuter sur WhatsApp",ctaWhatsapp2:"Discuter sur WhatsApp",
+heroNote:"Android · Téléchargement direct et sûr · Sans carte pour commencer",
+offerTitle:"Offre de lancement :",offerText:"les 100 premiers professionnels ont 1 mois gratuit. Écrivez-nous sur WhatsApp avec votre nom, prénom et métier pour réserver votre place.",
+trust1:"Profils vérifiés",trust2:"Professionnels de votre zone",trust3:"Aucune commission par travail",
+chipA:"Réponse rapide",chipB:"Avis réels",chipC:"À 800 m de vous",
+mockSearch:"De quoi avez-vous besoin ?",mockName:"Plombier près de chez vous",mockSub:"Disponible aujourd'hui · 800 m",mockCta:"Demander un devis",
+pathsKicker:"Deux chemins, une seule app",pathsTitle:"Pour votre maison ou pour votre métier",pathsSub:"Des prix clairs dès le premier jour, sans surprises ni commissions cachées.",
+clientTitle:"Quelque chose de cassé à la maison ?",clientText:"Trouvez un professionnel de confiance près de chez vous, comparez les avis et les prix, et parlez-lui directement.",
+clientLi1:"Carte des professionnels de votre zone",clientLi2:"Chat et photos dans l'app",clientLi3:"Avis de travaux terminés",
+clientPrice:'Pour les clients : <b>gratuit, toujours</b>',clientCta:"Télécharger et chercher",
+proTitle:"Vous voulez plus de clients ?",proText:"Créez votre profil, apparaissez sur la carte de votre ville et recevez des demandes de clients proches. C'est vous qui fixez le prix.",
+proLi1:"Sans paiement par contact",proLi2:"Sans commission sur vos travaux",proLi3:"Votre zone, vos horaires, vos prix",
+proPrice:'14 jours gratuits, puis <b>3 €/mois</b>',proCta:"Créer mon profil gratuit",
+howKicker:"Comment ça marche",howTitle:"Trois étapes et le travail démarre",
+step1T:"Cherchez votre métier",step1P:"Choisissez le métier et voyez sur la carte qui travaille près de chez vous, avec avis et prix indicatifs.",
+step2T:"Discutez et convenez",step2P:"Envoyez des photos du problème en chat, recevez un devis et convenez du jour et de l'heure sans quitter l'app.",
+step3T:"Travail terminé",step3P:"Confirmez la fin avec votre code et laissez votre avis pour aider d'autres voisins.",
+featKicker:"Fonctions de l'app",featTitle:"Tout ce qu'il vous faut, dans votre poche",featSub:"Conçue pour être rapide et claire, même sur des téléphones simples.",
+f1T:"Carte en direct",f1P:"Des professionnels près de chez vous avec distance réelle et zone de travail.",
+f2T:"Chat avec photos",f2P:"Expliquez le problème en photos et convenez du prix avant la visite.",
+f3T:"Réservation datée",f3P:"Choisissez jour et heure, avec des états clairs : en attente, acceptée, terminée.",
+f4T:"Avis vérifiés",f4P:"Seules les personnes ayant terminé un vrai travail dans l'app peuvent donner un avis.",
+f5T:"Alertes instantanées",f5P:"Notifications pour les messages, réservations et nouveautés importantes.",
+f6T:"Quatre langues",f6P:"Espagnol, catalan, anglais et français, à choisir à l'entrée.",
+f7T:"Vie privée protégée",f7P:"Votre position exacte et votre téléphone ne sont pas montrés à tout le monde.",
+f8T:"Mise à jour dans l'app",f8P:"L'app vous prévient quand une nouvelle version sort et se met à jour facilement.",
+tradesKicker:"Métiers",tradesTitle:"De quoi avez-vous besoin aujourd'hui ?",
+trades:["Plomberie","Électricité","Serrurerie","Climatisation","Peinture","Menuiserie","Maçonnerie","Ménage","Déménagement","Vitrerie","Volets","Électroménager"],
+instKicker:"Téléchargement et installation",instTitle:"Installez OfiYa en 1 minute",
+instSub:"L'app se télécharge directement depuis cette page. Votre téléphone peut afficher un avertissement car elle ne vient pas de la boutique d'applications : c'est normal, suivez ces étapes.",
+warnTitle:"Est-ce sûr ?",warnText:"Téléchargez uniquement depuis cette page officielle ou depuis le lien que nous vous envoyons sur WhatsApp. Ne payez jamais pour télécharger OfiYa : le téléchargement est gratuit.",
+instHelp:"Un problème ? On vous aide sur WhatsApp",
+guide:[
+["Téléchargez l'app","Touchez le bouton orange « Télécharger OfiYa ». Un fichier nommé OfiYa.apk va se télécharger.",'<span class="mock-btn orange">Télécharger OfiYa (APK)</span>'],
+["Ouvrez le fichier","Une fois terminé, touchez la notification de téléchargement ou ouvrez le fichier depuis votre dossier Téléchargements.",'<div class="mock-row"><span>OfiYa.apk</span><b>23 Mo</b></div>'],
+["Autorisez l'installation","Si un avertissement apparaît, touchez « Plus de détails » puis « Installer quand même ». Si une autorisation est demandée, touchez « Paramètres », activez « Autoriser depuis cette source », revenez en arrière et touchez « Installer ».",'<span class="mock-btn ghost">Plus de détails</span><span class="mock-btn orange">Installer quand même</span>'],
+["Ouvrez OfiYa","Touchez « Ouvrir », choisissez votre langue et connectez-vous avec Google ou votre e-mail. C'est prêt !",'<span class="mock-btn orange">Ouvrir OfiYa</span>']],
+faqKicker:"Questions fréquentes",faqTitle:"Questions habituelles",
+faq:[["Combien coûte OfiYa ?","Gratuit pour les clients, toujours. Les professionnels ont 14 jours gratuits, puis paient 3 €/mois, sans commissions par travail ni paiement par contact."],
+["Pourquoi n'est-elle pas sur Google Play ?","Nous sommes en lancement et pour le moment l'app se télécharge directement depuis cette page officielle. C'est le même fichier sûr ; votre téléphone avertit seulement parce qu'elle vient de l'extérieur de la boutique."],
+["L'avertissement d'installation est-il dangereux ?","Non. Cet avertissement apparaît pour toute app installée hors de la boutique d'applications. Téléchargez uniquement depuis cette page ou notre WhatsApp officiel et suivez les étapes ci-dessus."],
+["Je suis professionnel, comment avoir le mois gratuit ?","Les 100 premiers professionnels ont 1 mois gratuit. Écrivez-nous sur WhatsApp avec votre nom, prénom et métier, et nous réservons votre place."],
+["Dans quelles langues est l'app ?","En espagnol, catalan, anglais et français. Choisissez votre langue à l'entrée et changez-la quand vous voulez."],
+["Comment le travail est-il payé ?","Vous convenez du prix directement avec le professionnel dans le chat. OfiYa ne prend aucune commission sur le travail."]],
+finalClient:"Votre prochain professionnel est tout près",finalPro:"Votre prochain client est tout près",
+finalSub:"Téléchargez OfiYa aujourd'hui et faites partie du lancement en Espagne.",
+footTag:"Des professionnels de confiance près de chez vous, dans toute l'Espagne.",footApp:"L'app",footLegal:"Contact et mentions légales",
+footPrivacy:"Politique de confidentialité",footTerms:"Conditions générales",footLegalNotice:"Mentions légales",
+footMade:"Fait en Espagne · Lancement le 1er janvier 2027",
+waClient:"Bonjour OfiYa, je veux télécharger l'app et trouver un professionnel près de chez moi.",
+waPro:"Bonjour OfiYa, je suis professionnel et je veux ma place parmi les 100 premiers (1 mois gratuit). Mon nom, prénom et métier sont : ",
+waHelp:"Bonjour OfiYa, j'ai un problème pour installer l'app et j'ai besoin d'aide."}
+};
+const TRADE_ICONS=[
+'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>',
+'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',
+'<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3m-4 4l3 3"/>',
+'<path d="M12 3v18M5 6l14 12M19 6L5 18M12 3l-2 3m2-3l2 3M12 21l-2-3m2 3l2-3"/>',
+'<path d="M4 4h13v5H9v3H6z"/><path d="M11 12v3a2 2 0 0 0 2 2h0a2 2 0 0 1 2 2v2"/>',
+'<path d="M4 20L16 8m0 0l-2-2 4-4 2 2-4 4zM13 5l6 6"/>',
+'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>',
+'<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+'<path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/>',
+'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 12h16M12 3v18"/>',
+'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M4 13h16M4 18h16"/>',
+'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12"/><circle cx="12" cy="15.5" r="3.5"/>'];
+let LANG="es",AUD="client";
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+function waLink(msg){return "https://wa.me/34604384136?text="+encodeURIComponent(msg)}
+function renderDynamic(){
+  const t=I18N[LANG];
+  $("#heroTitle").innerHTML=AUD==="craftsman"?t.heroProT:t.heroClientT;
+  $("#heroLead").textContent=AUD==="craftsman"?t.heroProL:t.heroClientL;
+  $("#finalTitle").textContent=AUD==="craftsman"?t.finalPro:t.finalClient;
+  const wa=waLink(AUD==="craftsman"?t.waPro:t.waClient);
+  $("#heroWa").href=wa;$("#finalWa").href=wa;$("#waFloat").href=wa;
+  $("#instWa").href=waLink(t.waHelp);
+  const track=$("#tradeTrack");track.innerHTML="";
+  for(let r=0;r<2;r++)t.trades.forEach((name,i)=>{
+    const d=document.createElement("span");d.className="trade";
+    d.innerHTML='<span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+TRADE_ICONS[i%TRADE_ICONS.length]+'</svg></span>'+name;
+    track.appendChild(d);
+  });
+  const steps=t.guide;
+  $("#guideGrid").innerHTML=steps.map((s,i)=>
+    '<article class="istep"><span class="num">'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="visual">'+s[2]+'</div></article>').join("");
+  $("#faqList").innerHTML=t.faq.map(q=>"<details><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>").join("");
+  $$("[data-legal]").forEach(a=>{const base=a.getAttribute("href").split("?")[0];a.href=base+"?lang="+LANG});
+}
+function setLang(lang,push){
+  if(!I18N[lang])lang="es";LANG=lang;const t=I18N[lang];
+  document.documentElement.lang=lang;document.title=t.title;
+  $("#metaDesc").setAttribute("content",t.desc);
+  $$("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(t[k]!=null)el.innerHTML=t[k]});
+  $$(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+  renderDynamic();
+  if(push){const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u)}
+}
+(function init(){
+  const q=new URLSearchParams(location.search);
+  AUD=q.get("audience")==="craftsman"?"craftsman":"client";
+  document.body.dataset.audience=AUD;
+  let lang=q.get("lang");
+  if(!lang){const nav=(navigator.language||"es").slice(0,2).toLowerCase();lang=I18N[nav]?nav:"es"}
+  setLang(lang,false);
+  $$(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang,true)));
+  const splash=$("#splash");
+  const hide=()=>splash.classList.add("done");
+  splash.addEventListener("click",hide);
+  setTimeout(hide,matchMedia("(prefers-reduced-motion: reduce)").matches?60:1500);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  $$(".reveal").forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
